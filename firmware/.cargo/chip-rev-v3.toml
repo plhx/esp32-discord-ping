@@ -1,0 +1,3 @@
+# ESP32 rev v3.x 向けのビルド: cargo --config .cargo/chip-rev-v3.toml run --release
+[env]
+ESP_HAL_CONFIG_MIN_CHIP_REVISION = "300"

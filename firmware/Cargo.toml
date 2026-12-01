@@ -1,0 +1,87 @@
+[package]
+edition = "2024"
+name = "firmware"
+rust-version = "1.95"
+version = "0.1.0"
+
+[[bin]]
+name = "firmware"
+path = "./src/bin/main.rs"
+
+[dependencies]
+sntp = { path = "../crates/sntp" }
+discord-core = { path = "../crates/discord-core" }
+esp-hal = { version = "~1.2.2", features = ["esp32", "log-04", "unstable"] }
+
+esp-rtos = { version = "0.4.0", features = [
+  "embassy",
+  "esp-alloc",
+  "esp-radio",
+  "esp32",
+  "log-04",
+] }
+
+esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32", "log-04"] }
+log = "0.4.27"
+
+embassy-net = { version = "0.9.1", features = [
+  "dhcpv4",
+  "dns",
+  "log",
+  "medium-ethernet",
+  "tcp",
+  "udp",
+] }
+embedded-io = "0.7.1"
+embedded-io-async = "0.7.0"
+esp-alloc = { version = "0.11.0", features = ["esp32", "internal-heap-stats"] }
+esp-backtrace = { version = "0.20.0", features = [
+  "custom-halt",
+  "esp32",
+  "panic-handler",
+  "println",
+] }
+esp-println = { version = "0.18.0", features = ["esp32", "log-04"] }
+# ほかのネットワークプロトコルは https://crates.io/crates/edge-net を参照。
+embassy-executor = { version = "0.10.0", features = ["log"] }
+embassy-time = { version = "0.5.0", features = ["log"] }
+esp-radio = { version = "1.0.0-beta.1", features = [
+  "esp-alloc",
+  "esp32",
+  "log-04",
+  "unstable",
+  "wifi",
+] }
+
+critical-section = "1.2.0"
+static_cell = "2.1.1"
+mbedtls-rs = { version = "0.3.0", features = ["esp32", "hook-wall-clock", "log", "ssl-out-content-len-4096", "use-gcc"] }
+time = { version = "0.3", default-features = false }
+embassy-futures = "0.1"
+embassy-sync = "0.8"
+portable-atomic = "1"
+
+[features]
+# 再接続の動作確認用。接続の30秒後に一度だけ Wi-Fi を切断する。
+test-reconnect = []
+# 回復の確認用。起動の25秒後にパニックする。
+test-panic = []
+# 回復の確認用。起動の25秒後に非同期の実行を止め、ウォッチドッグに再起動させる。
+test-hang = []
+# TLS の検証と計測用 (フェーズ2)。証明書検証の失敗も再現する。
+tls-probe = []
+
+# 各設定の詳細は https://doc.rust-lang.org/cargo/reference/profiles.html を参照。
+[profile.dev]
+# 既定の debug プロファイルは、資源の限られた機器には遅く大きすぎるので、常に最適化する。
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1 # 1スレッドのほうが LLVM はよく最適化できる
+debug = 2 # ビルドは遅くなるが、デバッグしやすくする
+lto = 'fat'
+opt-level = 's'
+
+[build-dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "1"

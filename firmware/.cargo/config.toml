@@ -1,0 +1,16 @@
+# ビルドの設定はこのファイルに、利用者向けの設定と実行時の設定は `esp-config.toml` に置く。
+include = ["esp-config.toml"]
+
+[target.xtensa-esp32-none-elf]
+# 80MHz / QIO にすると TLS のハンドシェイクが速くなる (既定の 40MHz / DIO は約1.5倍かかった)。
+runner = "espflash flash --monitor --chip esp32 --flash-mode qio --flash-freq 80mhz"
+
+[build]
+rustflags = [
+  "-C", "link-arg=-nostartfiles",
+]
+
+target = "xtensa-esp32-none-elf"
+
+[unstable]
+build-std = ["alloc", "core"]

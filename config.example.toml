@@ -1,0 +1,11 @@
+# このファイルを config.toml にコピーして値を書き込む。
+# config.toml は Git の追跡対象外。このファイルには実際の値を書かないこと。
+
+[wifi]
+ssid = "" # 2.4GHz帯のみ
+password = ""
+
+[discord]
+bot_token = ""
+application_id = ""
+guild_id = "" # テスト用サーバー。/ping の登録時に必要

@@ -1,0 +1,18 @@
+[package]
+name = "discord-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+serde = { version = "1.0.229", default-features = false, features = ["derive", "alloc"] }
+# 受信の解析。受信バッファを借用し、エスケープを含む文字列だけを確保する。
+serde_json = { version = "1.0.154", default-features = false, features = ["alloc", "raw_value"] }
+# 送信の組み立て。`no_std` の serde_json は固定バッファに書き込めないため。
+serde-json-core = { version = "0.7.0", default-features = false }
+edge-ws = { version = "0.8.0", default-features = false }
+sha1 = { version = "0.11.0", default-features = false }
+base64 = { version = "0.22.1", default-features = false }
+
+[dev-dependencies]
+serde_json = { version = "1.0.154", features = ["std"] }
